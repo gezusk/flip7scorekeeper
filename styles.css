@@ -110,7 +110,8 @@ input,select{min-height:48px;border-radius:10px;border:2px solid var(--edge);bac
 .rounds button span:last-child{color:var(--quiet);text-align:right}
 /* player */
 .finishes{display:flex;gap:5px;flex-wrap:wrap}
-.finishes span{width:38px;height:52px;border-radius:7px;border:2px solid var(--edge);display:grid;place-items:center;font-size:21px;font-weight:800}
+.finishes{list-style:none;padding:0}
+.finishes li{width:38px;height:52px;border-radius:7px;border:2px solid var(--edge);display:grid;place-content:center;text-align:center;line-height:1;font-size:21px;font-weight:800}
 .finishes .won{background:#fff;color:var(--ink);border-color:#fff;box-shadow:0 3px 0 var(--ink)}
 .finishes small{display:block;font-size:11px;font-weight:700;line-height:1;text-align:center}
 .filter{display:grid;grid-template-columns:auto auto auto auto;gap:6px;margin:16px 0 4px}
@@ -187,3 +188,39 @@ noscript p{padding:24px 12px}
 .pad .switch{margin:0}
 .flip .people button{border-color:var(--ink)}
 .flip .people{margin-top:0}
+/* history, stats and backup */
+.plain{list-style:none;padding:0}
+.go-row small{display:block;font-size:15px;font-weight:500;color:var(--quiet);margin-top:3px}
+.pick{display:flex;align-items:center;gap:12px;margin:10px 0}
+.pick select{flex:1;min-width:0;font:inherit;font-weight:700;color:inherit}
+.pick option{background:#fff;color:var(--ink)}
+.inset{padding:0 12px 24px}
+.gap{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips .btn{max-width:100%;overflow-wrap:anywhere;padding:4px 12px}
+.readout{font-size:20px;font-weight:700;margin:12px 0 4px;overflow-wrap:anywhere}
+.plot{touch-action:pan-y;cursor:crosshair}
+.chart{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--quiet);font:500 13px var(--f)}
+.chart .grid{stroke:var(--deep);stroke-width:1.5}
+.chart .goal{stroke:var(--go);stroke-width:2;stroke-dasharray:5 5}
+.chart .guide{stroke:#fff;stroke-width:1}
+.chart .line{fill:none;stroke:var(--edge);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .lit{stroke:#fff;stroke-width:4.5}
+.chart .dot{fill:#fff;stroke:var(--table);stroke-width:2}
+.scroll{overflow-x:auto;margin:0 -12px;padding:0 12px 8px}
+table{border-collapse:separate;border-spacing:0;min-width:100%}
+th,td{padding:8px 10px;border-bottom:2px solid var(--deep);text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}
+thead th{font-weight:700;vertical-align:bottom;line-height:1.1}
+thead th span{display:block;max-width:92px;overflow-wrap:anywhere;margin-left:auto}
+tr>:first-child{position:sticky;left:-12px;background:var(--table);text-align:left;padding-left:0;z-index:1}
+td b{font-size:19px}td small{display:block;font-size:13px;color:var(--quiet);white-space:nowrap}
+tbody th{padding:2px 6px 2px 0}
+tbody th button{min-width:52px;min-height:48px;border:2px solid var(--edge);border-radius:10px;font-weight:800}
+tbody th small{display:block;font-size:12px;font-weight:600}
+dd .none{font-size:17px;font-weight:600;color:var(--quiet)}
+.text{text-decoration:underline;text-underline-offset:3px;min-height:48px;padding:0;text-align:left}
+.file{display:grid;place-items:center;position:relative;cursor:pointer}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file:focus-within{outline:3px solid var(--go);outline-offset:2px}
+p.warn{margin-bottom:0}

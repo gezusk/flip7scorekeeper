@@ -6,6 +6,9 @@ import { newGame } from './ui/new-game.js';
 import { playerList, playerPage } from './ui/players.js';
 import { scoreboard } from './ui/scoreboard.js';
 import { enterRound } from './ui/round.js';
+import { history as pastGames } from './ui/history.js';
+import { gameDetail } from './ui/game-detail.js';
+import { backup } from './ui/backup.js';
 
 // Each screen is a function of (app, params). It returns { table, body } to show, or { goTo } to move on.
 const routes = [
@@ -13,8 +16,12 @@ const routes = [
   ['/new', newGame],
   ['/game', scoreboard],
   ['/round/:n', enterRound],
+  ['/history', pastGames],
+  ['/history/:id', gameDetail],
+  ['/history/:id/round/:n', enterRound],
   ['/players', playerList],
   ['/players/:id', playerPage],
+  ['/backup', backup],
 ];
 
 const THEME = { classic: '#0E5A6B', vengeance: '#5B2350', brutal: '#7B2A24' };

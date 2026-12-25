@@ -75,7 +75,8 @@ test('arrows change the order, keep focus, and the game keeps the order', async 
   await openWith(page, { players: people('Ana', 'Ben', 'Cal') }, '/new');
   for (const name of ['Ana', 'Ben', 'Cal']) await button(page, name).click();
   await button(page, 'Move Cal up').click();
-  await button(page, 'Move Cal up').click();
+  await button(page, 'Move Cal up').focus(); // Safari doesn't focus a button that is tapped
+  await page.keyboard.press('Enter');
   expect(await seats(page)).toEqual(['Cal', 'Ana', 'Ben']);
   await expect(button(page, 'Move Cal up')).toBeFocused();
   await button(page, 'Start with 3 players').click();

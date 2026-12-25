@@ -2,6 +2,7 @@ import { h, btn, onEnter, plural } from './dom.js';
 import { refusalForName } from './new-game.js';
 import { addPlayer, renamePlayer, setHidden, deletePlayer, newId } from '../state.js';
 import { playerStats } from '../stats.js';
+import { statsPanel } from './player-stats.js';
 
 export function playerList(app) {
   const { state } = app;
@@ -59,5 +60,5 @@ export function playerPage(app, { id }) {
   return { body: [
     h('header', { class: 'top' }, btn('Back', () => app.up('/players'), { 'data-k': 'back' }), h('h1', {}, player.name),
       btn(ui.editing ? 'Done' : 'Edit', () => { ui.editing = !ui.editing; ui.name = player.name; app.draw(); }, { 'data-k': 'edit' })),
-    h('main', {}, ui.editing && editPanel(app, player, ui))] };
+    h('main', {}, ui.editing && editPanel(app, player, ui), statsPanel(app, player))] };
 }
