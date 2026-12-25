@@ -5,7 +5,7 @@ import { scoreCards, checkRound, reachedTarget } from './scoring.js';
 
 const fail = code => { throw new Error(code); };
 const now = () => new Date().toISOString();
-const newId = () => crypto.randomUUID();
+export const newId = () => crypto.randomUUID();
 
 export const emptyState = () => ({
   schema: 1,
@@ -33,8 +33,9 @@ function changePlayer(state, id, change) {
   return { ...state, players: state.players.map(p => (p.id === id ? { ...p, ...change } : p)) };
 }
 
-export const addPlayer = (state, name) =>
-  ({ ...state, players: [...state.players, { id: newId(), name: usableName(state, name), hidden: false }] });
+// Pass an ID to use the player straight away: a change can be repeated on newer data, and must give the same ID.
+export const addPlayer = (state, name, id = newId()) =>
+  ({ ...state, players: [...state.players, { id, name: usableName(state, name), hidden: false }] });
 
 export const renamePlayer = (state, id, name) => changePlayer(state, id, { name: usableName(state, name, id) });
 export const setHidden = (state, id, hidden) => changePlayer(state, id, { hidden });
