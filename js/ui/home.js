@@ -1,4 +1,5 @@
 import { h, btn, plural, listNames, nameOf, versionName, tableOf } from './dom.js';
+import { installPanel, updateNotice } from './install.js';
 import { standings, winners, reachedTarget } from '../scoring.js';
 
 const REMIND_AFTER = 5;
@@ -28,6 +29,7 @@ export function home(app) {
     h('p', { class: 'lead' }, isNew
       ? 'Keep score for Flip 7 and With a Vengeance, with stats for everyone you play with. It all stays on this device.'
       : 'For Flip 7 and With a Vengeance'),
+    updateNotice(),
     state.current && inProgress(app, state.current),
     btn('New game', () => app.navigate('/new'), { class: state.current ? 'btn wide tall' : 'btn go wide tall' }),
     unsaved >= REMIND_AFTER && h('section', { class: 'notice', 'aria-label': 'Backup reminder' },
@@ -38,5 +40,6 @@ export function home(app) {
       row(app, '/players', 'Players', state.players.length ? String(state.players.length) : null),
       h('button', { type: 'button', class: 'go-row', onclick: () => app.rules() }, h('b', {}, 'Rules')),
       row(app, '/backup', 'Backup', null)),
+    installPanel(app),
     h('p', { class: 'small' }, 'An unofficial scorekeeper, not connected with the makers of Flip 7.'))] };
 }

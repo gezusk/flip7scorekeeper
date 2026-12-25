@@ -5,7 +5,7 @@ export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
   timeout: 10_000,
-  use: { baseURL: 'http://localhost:8178', ...phone },
+  use: { baseURL: 'http://localhost:8178', serviceWorkers: 'block', ...phone },
   projects: [
     { name: 'chromium', use: { browserName: 'chromium', ...phone } },
     { name: 'webkit', use: { browserName: 'webkit', ...phone } },

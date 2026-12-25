@@ -10,6 +10,7 @@ import { history as pastGames } from './ui/history.js';
 import { gameDetail } from './ui/game-detail.js';
 import { backup } from './ui/backup.js';
 import { openRules } from './ui/rules.js';
+import { setUpInstall } from './ui/install.js';
 
 // Each screen is a function of (app, params). It returns { table, body } to show, or { goTo } to move on.
 const routes = [
@@ -154,3 +155,4 @@ history.scrollRestoration = 'manual';
 addEventListener('popstate', () => { leave(); arrive(true); });
 store.subscribe(app.draw);
 arrive();
+setUpInstall(app);

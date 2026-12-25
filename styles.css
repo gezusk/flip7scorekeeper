@@ -226,3 +226,6 @@ dd .none{font-size:17px;font-weight:600;color:var(--quiet)}
 p.warn{margin-bottom:0}
 .rules .sec{line-height:1.2}
 .rules h3 span{flex:none}
+.notice h2{margin:0;font-size:20px}
+.notice ol{margin:0;padding-left:22px;display:grid;gap:4px}
+.notice.side{grid-template-columns:1fr auto;align-items:center}
