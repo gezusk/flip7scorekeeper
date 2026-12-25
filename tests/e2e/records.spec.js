@@ -122,9 +122,9 @@ test('a backup downloads, and loading it shows what is inside before adding', as
   await expect(page.getByText('5 games finished since your last backup')).toBeVisible();
   await button(page, 'Back up now').click();
   const [file] = await Promise.all([page.waitForEvent('download'), button(page, 'Save a backup').click()]);
+  await expect(page.getByText('Backup saved')).toBeVisible(); // before anything slow: the message goes after a few seconds
   expect(file.suggestedFilename()).toMatch(/^scorebook-\d{4}-\d\d-\d\d\.backup\.json$/);
   const text = await readFile(await file.path(), 'utf8');
-  await expect(page.getByText('Backup saved')).toBeVisible();
   await openApp(page, '/');
   await expect(page.getByText('since your last backup')).toHaveCount(0);
 
@@ -147,6 +147,7 @@ test('a backup downloads, and loading it shows what is inside before adding', as
 test('replacing everything asks first', async ({ page }) => {
   await openWith(page, all, '/backup');
   const [file] = await Promise.all([page.waitForEvent('download'), button(page, 'Save a backup').click()]);
+  await expect(page.getByText('Backup saved')).toBeVisible();
   const path = await file.path();
   await openWith(page, { players: people('Zed'), games: [] }, '/backup');
   await page.reload();

@@ -1,6 +1,6 @@
 // Start-up, addresses, and everything the screens share.
 import { openStore } from './store.js';
-import { h, btn, refusalText } from './ui/dom.js';
+import { h, btn, refusalText, tableOf } from './ui/dom.js';
 import { home } from './ui/home.js';
 import { newGame } from './ui/new-game.js';
 import { playerList, playerPage } from './ui/players.js';
@@ -9,6 +9,7 @@ import { enterRound } from './ui/round.js';
 import { history as pastGames } from './ui/history.js';
 import { gameDetail } from './ui/game-detail.js';
 import { backup } from './ui/backup.js';
+import { openRules } from './ui/rules.js';
 
 // Each screen is a function of (app, params). It returns { table, body } to show, or { goTo } to move on.
 const routes = [
@@ -106,6 +107,12 @@ export const app = {
     toastTimer = setTimeout(clearToast, label ? 7000 : 3500);
   },
   toastNext(...args) { toastWaiting = args; }, // shown once the next screen is up
+
+  // Opens on the game in question, else the one in progress, else the kind played last.
+  rules(table) {
+    const { current, settings } = app.state;
+    openRules(table ?? tableOf(current ?? { version: settings.lastVersion, brutal: settings.lastBrutal }));
+  },
 
   confirm({ title, text, yes, no }) {
     return new Promise(resolve => {
