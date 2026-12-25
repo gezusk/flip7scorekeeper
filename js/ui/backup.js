@@ -1,6 +1,6 @@
 import { h, btn, listNames, niceDate, plural } from './dom.js';
 import { markBackedUp } from '../state.js';
-import { writeBackup, readBackup, addBackup, replaceWithBackup } from '../backup.js';
+import { writeBackup, readBackup, addBackup, leavesOutCurrent, replaceWithBackup } from '../backup.js';
 import { isApple } from './install.js';
 
 const REFUSED = {
@@ -40,11 +40,11 @@ export function backup(app) {
     app.draw();
   };
   const add = () => {
-    let result;
-    if (!app.change(s => { result = addBackup(s, ui.file.data); return result.state; })) return;
+    let result, leftOut;
+    if (!app.change(s => { leftOut = leavesOutCurrent(s, ui.file.data); result = addBackup(s, ui.file.data); return result.state; })) return;
     ui.file = null;
     app.draw();
-    app.toast(`${plural(result.added, 'game')} added${result.skipped ? `, ${result.skipped} already here` : ''}`);
+    app.toast(`${plural(result.added, 'game')} added${result.skipped ? `, ${result.skipped} already here` : ''}${leftOut ? '. The game in progress was left out' : ''}`);
   };
   const replace = async () => {
     if (!await app.confirm({ title: 'Replace everything?', text: 'All players and games on this device are deleted and swapped for the ones in the file.', yes: 'Replace', no: 'Cancel' })) return;
@@ -71,6 +71,7 @@ export function backup(app) {
       ui.file && !ui.file.ok && h('p', { class: 'warn gap', role: 'alert' }, REFUSED[ui.file.reason]),
       ui.file?.ok && h('section', { class: 'panel gap', 'aria-label': 'What’s in the file' },
         h('p', {}, h('b', {}, inside(ui.file.summary))),
+        leavesOutCurrent(state, ui.file.data) && h('p', {}, 'It also has a game in progress. Adding leaves that game out. Replacing brings it in.'),
         btn('Add to what’s here', add, { class: 'btn go wide', 'data-k': 'add' }),
         h('p', { class: 'small' }, 'Games already here are skipped, and players are matched by name.'),
         btn('Replace everything', replace, { class: 'btn wide', 'data-k': 'replace' })))] };

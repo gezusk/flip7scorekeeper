@@ -196,7 +196,9 @@ noscript p{padding:24px 12px}
 .plain{list-style:none;padding:0}
 .go-row small{display:block;font-size:15px;font-weight:500;color:var(--quiet);margin-top:3px}
 .pick{display:flex;align-items:center;gap:12px;margin:10px 0}
-.pick select{flex:1;min-width:0;font:inherit;font-weight:700;color:inherit}
+/* Safari paints its own pale box behind the white text unless appearance is off, so the arrow is drawn here. */
+.pick select{flex:1;min-width:0;font:inherit;font-weight:700;color:inherit;-webkit-appearance:none;appearance:none;padding-right:40px;text-overflow:ellipsis;
+  background:linear-gradient(45deg,transparent 50%,#fff 50%) right 20px center/8px 8px no-repeat,linear-gradient(-45deg,transparent 50%,#fff 50%) right 12px center/8px 8px no-repeat,var(--slot)}
 .pick option{background:#fff;color:var(--ink)}
 .inset{padding:0 12px 24px}
 .gap{margin-top:12px}

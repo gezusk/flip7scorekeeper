@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import { deepStrictEqual as eq, ok } from 'node:assert/strict';
-import { writeBackup, readBackup, addBackup, replaceWithBackup } from '../../js/backup.js';
+import { writeBackup, readBackup, addBackup, leavesOutCurrent, replaceWithBackup } from '../../js/backup.js';
 import { emptyState } from '../../js/state.js';
 
 const e = (score, more = {}) => ({ score, bust: false, flip7: false, cards: null, ...more });
@@ -110,3 +110,11 @@ for (const [name, change] of Object.entries(damage)) {
   test(`damaged: ${name}`, () => eq(edited(change), { ok: false, reason: 'damaged' }));
 }
 test('two 13s are allowed in Vengeance', () => ok(edited(s => { s.games[0].rounds[0].entries.a.cards = { numbers: [13, 13], mods: [] }; }).ok));
+
+test('adding leaves out a game in progress, unless that game is already here', () => {
+  const file = data(full());
+  eq(leavesOutCurrent(emptyState(), file), true);
+  eq(leavesOutCurrent(full(), file), false);
+  eq(leavesOutCurrent({ ...full(), current: null, drafts: {}, games: [{ ...full().current, finishedAt: '2026-03-01T11:00:00.000Z' }] }, file), false);
+  eq(leavesOutCurrent(emptyState(), data({ ...full(), current: null, drafts: {} })), false);
+});

@@ -18,8 +18,10 @@ export function resultText(app, game) {
 export function history(app) {
   const { state } = app;
   const ui = (app.ui.history ??= { filter: 'all', player: '' });
-  const shown = newestFirst(state.games).filter(g => (ui.filter === 'all' || kind(g) === ui.filter) && (!ui.player || g.playerIds.includes(ui.player)));
   const players = state.players.filter(p => state.games.some(g => g.playerIds.includes(p.id))).sort((a, b) => a.name.localeCompare(b.name));
+  // The chosen player can leave the list, when their only game is deleted.
+  if (!players.some(p => p.id === ui.player)) ui.player = '';
+  const shown = newestFirst(state.games).filter(g => (ui.filter === 'all' || kind(g) === ui.filter) && (!ui.player || g.playerIds.includes(ui.player)));
   const set = change => { Object.assign(ui, change); app.draw(); };
   const header = h('header', { class: 'top' }, btn('Back', () => app.up('/'), { 'data-k': 'back' }), h('h1', {}, 'History'));
   if (!state.games.length) return { body: [header, h('main', {}, h('p', { class: 'hint' }, 'Finished games show up here, with every round. Tap Finish game when someone wins.'))] };

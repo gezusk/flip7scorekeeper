@@ -199,3 +199,51 @@ test('a backup can be chosen whatever type the phone thinks it is', async ({ pag
   await openWith(page, all, '/backup');
   await expect(page.getByLabel('Choose a backup file')).not.toHaveAttribute('accept');
 });
+
+test('deleting the only game of the chosen player goes back to showing everyone', async ({ page }) => {
+  const eve = game('g4', ['ana', 'eve'], [round({ ana: e(60), eve: e(5) })], { target: 50, finishedAt: '2026-01-08T11:00:00.000Z' });
+  await openWith(page, { players: people('Ana', 'Ben', 'Cal', 'Eve'), games: [...games, eve] }, '/history');
+  await page.getByLabel('Player').selectOption('Eve');
+  await rows(page).click();
+  await button(page, 'Delete this game').click();
+  await button(page, 'Delete').click();
+  await expect(rows(page)).toHaveCount(3);
+  await expect(page.getByLabel('Player')).toHaveValue('');
+});
+
+test('the player dropdown can be read in every browser', async ({ page }) => {
+  await openWith(page, all, '/history');
+  const picture = (await page.getByLabel('Player').screenshot()).toString('base64');
+  // How bright the box is behind its white text, from the picture itself: browsers can ignore the colors asked for.
+  const brightness = await page.evaluate(async src => {
+    const image = new Image();
+    image.src = 'data:image/png;base64,' + src;
+    await image.decode();
+    const canvas = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height });
+    const pen = canvas.getContext('2d');
+    pen.drawImage(image, 0, 0);
+    return Math.max(...pen.getImageData(image.width / 2, image.height / 2, 1, 1).data.slice(0, 3));
+  }, picture);
+  expect(brightness).toBeLessThan(120);
+});
+
+test('adding a backup says when it leaves out a game in progress', async ({ page }) => {
+  const load = async state => {
+    await openWith(page, state, '/backup');
+    await page.reload();
+    const [file] = await Promise.all([page.waitForEvent('download'), button(page, 'Save a backup').click()]);
+    const path = await file.path();
+    await openWith(page, { players: people('Zed'), games: [], current: null }, '/backup');
+    await page.reload();
+    await page.getByLabel('Choose a backup file').setInputFiles(path);
+    await expect(button(page, 'Add to what’s here')).toBeVisible();
+  };
+  await load({ ...all, current: game('now', ['ana', 'ben'], [round({ ana: e(5), ben: e(6) })]) });
+  await expect(page.getByText('It also has a game in progress. Adding leaves that game out. Replacing brings it in.')).toBeVisible();
+  await button(page, 'Add to what’s here').click();
+  await expect(page.getByText('3 games added. The game in progress was left out')).toBeVisible();
+  expect((await saved(page)).current).toBe(null);
+
+  await load({ ...all, current: null });
+  await expect(page.getByText('game in progress')).toHaveCount(0);
+});

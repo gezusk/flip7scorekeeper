@@ -110,9 +110,14 @@ function matchPlayers(state, incoming) {
   return { players, ids };
 }
 
+const gameIds = state => [...state.games, state.current].map(g => g?.id);
+
+// Adding only brings in finished games, because this device may have its own game in progress.
+export const leavesOutCurrent = (state, data) => data.current !== null && !gameIds(state).includes(data.current.id);
+
 export function addBackup(state, data) {
   const { players, ids } = matchPlayers(state, data.players);
-  const present = [...state.games, state.current].map(g => g?.id);
+  const present = gameIds(state);
   const fresh = data.games.filter(g => !present.includes(g.id)).map(g => ({
     ...g,
     playerIds: g.playerIds.map(id => ids.get(id)),
