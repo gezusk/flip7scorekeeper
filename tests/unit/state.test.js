@@ -250,6 +250,38 @@ test('undo keeps a fix that was already under way for that round', () => {
   eq(ent(S.undoLastRound(S.updateDraft(s, 0, s.current.playerIds[0], { score: 33 })), 0, 0).score, 33);
 });
 
+test('clearing an entry can be undone, attack included', () => {
+  const { s, a, b } = attackSetup(), hit = S.setAttack(s, 0, b), old = hit.drafts[0];
+  eq(S.restoreEntry(S.clearEntry(hit, 0, a), 0, a, old.entries[a], old.attackOn).drafts, hit.drafts);
+});
+test('undoing a clear leaves other players as they are now', () => {
+  const s = typed(start(['Ana', 'Ben']), 0, [12]), [a, b] = s.current.playerIds;
+  const later = S.updateDraft(S.clearEntry(s, 0, a), 0, b, { score: 5 });
+  const back = S.restoreEntry(later, 0, a, s.drafts[0].entries[a], null);
+  eq([ent(back, 0, 0).score, ent(back, 0, 1).score], [12, 5]);
+});
+test('a fix counts as changed only while it differs from the saved round', () => {
+  const s = play(start(['Ana', 'Ben']), [1, 2]), a = s.current.playerIds[0];
+  eq(S.draftChanged(s, 0), false);
+  eq(S.draftChanged(S.openDraft(s, 0), 0), false);
+  const changed = S.updateDraft(s, 0, a, { score: 9 });
+  eq(S.draftChanged(changed, 0), true);
+  eq(S.draftChanged(S.updateDraft(changed, 0, a, { score: 1 }), 0), false);
+});
+test('taking a card off and putting it back is not a change', () => {
+  let s = start(['Ana', 'Ben']); const a = s.current.playerIds[0];
+  s = S.saveDraft(S.bustTheRest(S.updateDraft(s, 0, a, cards([13, 9], ['-2', '-4'])), 0), 0);
+  eq(S.draftChanged(S.updateDraft(s, 0, a, cards([9, 13], ['-4', '-2'])), 0), false);
+});
+test('a new round counts as changed once anyone has an entry', () => {
+  const s = start(['Ana', 'Ben']);
+  eq([S.draftChanged(s, 0), S.draftChanged(S.openDraft(s, 0), 0), S.draftChanged(typed(s, 0, [0]), 0)], [false, false, true]);
+});
+test('a backup resets the reminder count', () => {
+  const s = S.finishGame(play(start(['Ana', 'Ben'], { target: 10 }), [10, 0]));
+  eq(S.markBackedUp(s).settings, { ...s.settings, finishedSinceBackup: 0 });
+});
+
 // ---- finished games
 test('correcting a finished game changes the winner and keeps it finished', () => {
   const s = S.finishGame(play(start(['Ana', 'Ben'], { target: 20 }), [20, 15])), g = s.games[0], [a, b] = g.playerIds;

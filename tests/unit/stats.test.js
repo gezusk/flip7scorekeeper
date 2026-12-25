@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import { deepStrictEqual as eq } from 'node:assert/strict';
-import { playerStats, headToHead } from '../../js/stats.js';
+import { playerStats, headToHead, finishes } from '../../js/stats.js';
 import { emptyState } from '../../js/state.js';
 
 const e = (score, bust = false, flip7 = false) => ({ score, bust, flip7, cards: null });
@@ -58,4 +58,9 @@ test('head to head compares places, most games together first', () => eq(headToH
 test('head to head counts finishing behind', () => {
   eq(headToHead(state, 'ben', 'classic').map(h => [h.opponentId, h.ahead, h.behind, h.tied]), [['ana', 0, 1, 0], ['cal', 0, 1, 0]]);
   eq(headToHead(state, 'ana', 'brutal'), []);
+});
+
+test('finishes run newest first', () => {
+  eq(finishes(state, 'ben', 'all'), [{ gameId: 'g2', place: 1 }, { gameId: 'g1', place: 3 }]);
+  eq(finishes(state, 'ben', 'brutal'), []);
 });

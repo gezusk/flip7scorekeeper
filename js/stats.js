@@ -56,3 +56,6 @@ export function headToHead(state, playerId, filter) {
   }
   return [...rows.values()].sort((a, b) => b.games - a.games);
 }
+
+export const finishes = (state, playerId, filter) =>
+  gamesOf(state, playerId, filter).map(g => ({ gameId: g.id, place: placeIn(standings(g), playerId) })).reverse();

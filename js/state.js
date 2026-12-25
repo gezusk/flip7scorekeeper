@@ -94,6 +94,8 @@ export function finishGame(state) {
   };
 }
 
+export const markBackedUp = state => ({ ...state, settings: { ...state.settings, finishedSinceBackup: 0 } });
+
 export function deleteGame(state, gameId) {
   if (!state.games.some(g => g.id === gameId)) fail('unknown-game');
   return { ...state, games: state.games.filter(g => g.id !== gameId) };
@@ -186,6 +188,20 @@ export function setAttack(state, i, playerId) {
   return changeDraft(state, i, d => ({ ...d, attackOn: playerId }));
 }
 
+// Puts back an entry that was just cleared, with the attack that went with it.
+export const restoreEntry = (state, i, playerId, entry, attackOn) =>
+  changeDraft(state, i, d => ({ entries: { ...d.entries, [playerId]: entry }, attackOn: d.attackOn ?? attackOn }));
+
+const comparable = round => JSON.stringify([round.attackOn, Object.entries(round.entries).sort(([a], [b]) => (a < b ? -1 : 1))
+  .map(([id, e]) => [id, e.score, e.bust, e.flip7, e.cards && [[...e.cards.numbers].sort((a, b) => a - b), [...e.cards.mods].sort()]])]);
+
+// True when leaving this round's draft behind would lose something.
+export function draftChanged(state, i) {
+  const draft = state.drafts[i], saved = needGame(state).rounds[i];
+  if (!draft) return false;
+  return saved ? comparable(draft) !== comparable(saved) : Object.values(draft.entries).some(isEntered);
+}
+
 function withoutDraft(drafts, i) {
   const { [i]: _, ...rest } = drafts;
   return rest;
@@ -208,7 +224,7 @@ export function undoLastRound(state) {
   const game = needGame(state);
   const next = game.rounds.length;
   if (!next) fail('no-rounds');
-  if (state.drafts[next] && Object.values(state.drafts[next].entries).some(isEntered)) fail('next-round-started');
+  if (draftChanged(state, next)) fail('next-round-started');
   const reopened = openDraft(state, next - 1);
   return {
     ...reopened,

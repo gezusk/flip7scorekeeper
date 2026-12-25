@@ -8,6 +8,7 @@
     "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@fontsource-variable/gabarito": "^6.0.0",
     "@playwright/test": "^1.66.1"
   }
 }
