@@ -158,9 +158,13 @@ dialog::backdrop{background:rgb(29 27 46/.6)}
 .add-row .btn{flex:none}
 .hint,.lead{color:var(--quiet);max-width:44ch}
 .small{font-size:15px;color:var(--quiet)}
-.home{display:flex;flex-direction:column;gap:14px;padding-top:max(28px,env(safe-area-inset-top))}
+.home{display:flex;flex-direction:column;gap:14px;padding-top:max(16px,env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.brand img{flex:none}
+.brand span,.brand small{display:block;line-height:1}
+.brand small{font-size:24px;font-weight:600;margin-top:4px}
 .home h1{font-size:44px;font-weight:900}
-.home .lead{margin-top:-6px;font-size:19px}
+.home .lead{font-size:19px}
 .home .resume{margin-top:0}
 .home .small{margin-top:auto;padding-top:16px}
 .resume[data-table]{background:var(--table);border:2px solid var(--edge)}

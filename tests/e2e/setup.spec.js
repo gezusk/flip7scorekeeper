@@ -223,3 +223,20 @@ test('leaving with a question open drops the question', async ({ page }) => {
   await expect(page.locator('dialog')).toHaveCount(0);
   expect((await saved(page)).players.length).toBe(1);
 });
+
+test('home shows the icon at the top left, then Flip 7 with Score Keeper under it', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await openWith(page, { players: people('Ana', 'Ben') });
+  await expect(page).toHaveTitle('Flip 7 Score Keeper');
+  const box = l => l.boundingBox();
+  const heading = page.getByRole('heading', { level: 1 });
+  const icon = page.locator('.brand img');
+  await expect.poll(() => icon.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
+  const [i, title, under] = [await box(icon), await box(heading.getByText('Flip 7', { exact: true })), await box(heading.getByText('Score Keeper', { exact: true }))];
+  expect(i.x).toBeLessThanOrEqual(16);
+  expect(i.y).toBeLessThanOrEqual(32);
+  expect(title.x).toBeGreaterThan(i.x + i.width);
+  expect(under.y).toBeGreaterThanOrEqual(title.y + title.height - 4);
+  expect(Math.abs(under.x - title.x)).toBeLessThan(4);
+  await expect(page.getByText(/scorebook/i)).toHaveCount(0);
+});

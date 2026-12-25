@@ -81,7 +81,7 @@ test('a new version waits for a tap, on Home only, and keeps the game', async ({
   await visit(page, site);
   await startGame(page);
   await page.getByRole('region', { name: 'Ana' }).getByRole('button', { name: '12', exact: true }).click();
-  await site.change('js/ui/home.js', "'For Flip 7 and With a Vengeance'", "'The new version'");
+  await site.change('js/ui/home.js', "'An unofficial scorekeeper, not connected with the makers of Flip 7.'", "'The new version'");
   await page.reload();
   await page.evaluate(() => { window.samePageStill = true; });
   await expect.poll(() => page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration()).waiting)).toBe(true);
@@ -90,7 +90,7 @@ test('a new version waits for a tap, on Home only, and keeps the game', async ({
   await button(page, 'Back').click();
   await button(page, 'Home').click();
   await expect(page.getByText('A new version is ready')).toBeVisible();
-  await expect(page.getByText('For Flip 7 and With a Vengeance')).toBeVisible();
+  await expect(page.getByText('An unofficial scorekeeper, not connected with the makers of Flip 7.')).toBeVisible();
   expect(await page.evaluate(() => window.samePageStill)).toBe(true);
   await button(page, 'Update now').click();
   await expect(page.getByText('The new version')).toBeVisible();
@@ -102,7 +102,7 @@ test('a new version waits for a tap, on Home only, and keeps the game', async ({
 
 test('an open app notices a new version when it comes back to the front', async ({ page, site }) => {
   await visit(page, site);
-  await site.change('js/ui/home.js', "'For Flip 7 and With a Vengeance'", "'The new version'");
+  await site.change('js/ui/home.js', "'An unofficial scorekeeper, not connected with the makers of Flip 7.'", "'The new version'");
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await expect(page.getByText('A new version is ready')).toBeVisible();
 });

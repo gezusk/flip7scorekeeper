@@ -15,6 +15,10 @@ const draw = ({ scale = 1, round = 0 }) => `<svg xmlns="http://www.w3.org/2000/s
 <path d="M138 292L282 220" fill="none" stroke="#FFB300" stroke-width="23" stroke-linecap="round"/>
 </g></svg>\n`;
 
+// The card alone, for the top of Home. The box is cropped to the tilted card and its shadow.
+const card = draw({}).replace('viewBox="0 0 512 512"', 'viewBox="92 58 340 408"').replace(/<rect width="512"[^>]*>\n/, '');
+writeFileSync(folder + 'card.svg', card);
+
 const browser = await chromium.launch();
 const page = await browser.newPage();
 const png = async (name, size, options) => {

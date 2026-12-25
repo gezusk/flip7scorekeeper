@@ -13,14 +13,14 @@ export function installPanel(app) {
   if (offered) {
     const install = () => { const prompt = offered; offered = null; prompt.prompt(); app.draw(); };
     return h('section', { class: 'notice side', 'aria-label': 'Install' },
-      h('p', {}, 'Put Scorebook on your home screen. It opens like any app, even with no connection.'), btn('Install', install, { 'data-k': 'install' }));
+      h('p', {}, 'Put Flip 7 Score Keeper on your home screen. It opens like any app, even with no connection.'), btn('Install', install, { 'data-k': 'install' }));
   }
   if (!isApple()) return null;
   // An iPhone keeps the installed app's data apart from Safari's, so players added first would be left behind.
   const used = app.state.players.length > 0;
   return h('section', { class: 'notice', 'aria-label': 'Install' },
     h('h2', {}, 'Put it on your home screen'),
-    h('ol', {}, h('li', {}, 'Tap Share. In Safari it may be under the ••• button.'), h('li', {}, 'Tap ', h('b', {}, 'Add to Home Screen'), '.'), h('li', {}, 'Open Scorebook from its new icon.')),
+    h('ol', {}, h('li', {}, 'Tap Share. In Safari it may be under the ••• button.'), h('li', {}, 'Tap ', h('b', {}, 'Add to Home Screen'), '.'), h('li', {}, 'Open the app from its new icon.')),
     h('p', {}, used ? 'The installed app starts empty. To bring your players and games along, save a backup here first, then load it there.'
       : 'Install before you add players. The installed app keeps its own list.'));
 }

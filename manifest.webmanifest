@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Scorebook for Flip 7",
-  "short_name": "Scorebook",
+  "name": "Flip 7 Score Keeper",
+  "short_name": "Flip 7",
   "description": "An unofficial scorekeeper for Flip 7 and With a Vengeance, with player stats and rules.",
   "lang": "en",
   "start_url": "./",

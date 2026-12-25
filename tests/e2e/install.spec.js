@@ -12,7 +12,7 @@ const offer = page => page.evaluate(() => {
 test('the manifest is complete and every icon is the size it says', async ({ page, request }) => {
   await openApp(page);
   const m = await (await request.get('/manifest.webmanifest')).json();
-  expect([m.name, m.short_name, m.display, m.start_url, m.scope, m.theme_color, m.background_color]).toEqual(['Scorebook for Flip 7', 'Scorebook', 'standalone', './', './', '#0E5A6B', '#0E5A6B']);
+  expect([m.name, m.short_name, m.display, m.start_url, m.scope, m.theme_color, m.background_color]).toEqual(['Flip 7 Score Keeper', 'Flip 7', 'standalone', './', './', '#0E5A6B', '#0E5A6B']);
   expect(m.icons.map(i => [i.sizes, i.purpose ?? 'any'])).toEqual([['192x192', 'any'], ['512x512', 'any'], ['512x512', 'maskable']]);
   const size = src => page.evaluate(async src => { const i = new Image(); i.src = src; await i.decode(); return `${i.naturalWidth}x${i.naturalHeight}`; }, src);
   for (const i of m.icons) expect(await size(i.src)).toBe(i.sizes);
@@ -25,7 +25,7 @@ test('the manifest is complete and every icon is the size it says', async ({ pag
     c.drawImage(i, 0, 0);
     return c.getImageData(0, 0, 180, 180).data.every((v, n) => n % 4 !== 3 || v === 255);
   }, apple)).toBe(true);
-  await expect(page.locator('meta[name=apple-mobile-web-app-title]')).toHaveAttribute('content', 'Scorebook');
+  await expect(page.locator('meta[name=apple-mobile-web-app-title]')).toHaveAttribute('content', 'Flip 7');
 });
 
 test('Android: Install appears when the browser offers it, and opens its prompt', async ({ page }) => {

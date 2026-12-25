@@ -1,4 +1,4 @@
-# Scorebook for Flip 7
+# Flip 7 Score Keeper
 
 Open it at https://flip7.ezellpc.com
 

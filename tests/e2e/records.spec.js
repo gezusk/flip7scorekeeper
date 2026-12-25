@@ -123,7 +123,7 @@ test('a backup downloads, and loading it shows what is inside before adding', as
   await button(page, 'Back up now').click();
   const [file] = await Promise.all([page.waitForEvent('download'), button(page, 'Save a backup').click()]);
   await expect(page.getByText('Backup saved')).toBeVisible(); // before anything slow: the message goes after a few seconds
-  expect(file.suggestedFilename()).toMatch(/^scorebook-\d{4}-\d\d-\d\d\.backup\.json$/);
+  expect(file.suggestedFilename()).toMatch(/^flip7-score-keeper-\d{4}-\d\d-\d\d\.backup\.json$/);
   const text = await readFile(await file.path(), 'utf8');
   await openApp(page, '/');
   await expect(page.getByText('since your last backup')).toHaveCount(0);
@@ -132,7 +132,7 @@ test('a backup downloads, and loading it shows what is inside before adding', as
   await page.reload();
   const load = body => page.getByLabel('Choose a backup file').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(body) });
   await load('hello');
-  await expect(page.getByText('isn’t a Scorebook backup')).toBeVisible();
+  await expect(page.getByText('isn’t a Flip 7 Score Keeper backup')).toBeVisible();
   await load(text.slice(0, -50));
   await expect(page.getByText('damaged')).toBeVisible();
   expect((await saved(page)).games).toEqual([]);

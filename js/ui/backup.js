@@ -4,14 +4,14 @@ import { writeBackup, readBackup, addBackup, replaceWithBackup } from '../backup
 import { isApple } from './install.js';
 
 const REFUSED = {
-  'not-a-backup': 'That file isn’t a Scorebook backup. Nothing was changed.',
+  'not-a-backup': 'That file isn’t a Flip 7 Score Keeper backup. Nothing was changed.',
   damaged: 'That backup is damaged, so it wasn’t used. Nothing was changed.',
-  'newer-version': 'That backup is from a newer version of Scorebook. Update the app, then try again.',
+  'newer-version': 'That backup is from a newer version of Flip 7 Score Keeper. Update the app, then try again.',
 };
 
 // iPhones save files through the Share sheet; everything else downloads them.
 async function handOver(text) {
-  const name = `scorebook-${new Date().toLocaleDateString('sv')}.backup.json`;
+  const name = `flip7-score-keeper-${new Date().toLocaleDateString('sv')}.backup.json`;
   const file = new File([text], name, { type: 'application/json' });
   if (isApple() && navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file] }); return true; } catch (error) { if (error.name === 'AbortError') return false; }
