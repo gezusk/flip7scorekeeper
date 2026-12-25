@@ -1,5 +1,7 @@
 # Scorebook for Flip 7
 
+Open it at https://flip7.ezellpc.com
+
 An unofficial scorekeeper for Flip 7 and Flip 7: With a Vengeance, including Brutal Mode. It keeps a list of players, a history of games and stats for everyone, and has the rules built in. It isn't connected with the makers of Flip 7.
 
 Everything stays on your device. There are no accounts, no tracking and no server. Use **Backup** to keep a copy or move to another phone.
