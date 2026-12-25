@@ -1,7 +1,7 @@
 // Keeps a copy of the app on the device, so it opens with no connection.
 // A new version downloads in the background and waits until Update now is tapped.
 // tools/stamp.mjs fills in the next two values.
-const VERSION = '44faf7f6ba15';
+const VERSION = 'bbdd49c84511';
 const FILES = [
   './',
   'styles.css',
@@ -9,7 +9,7 @@ const FILES = [
   'fonts/gabarito-latin-ext.woff2',
   'fonts/gabarito-latin.woff2',
   'icons/apple-touch-icon.png',
-  'icons/card.svg',
+  'icons/cards.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',

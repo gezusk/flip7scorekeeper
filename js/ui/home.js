@@ -25,7 +25,7 @@ export function home(app) {
   const isNew = !state.players.length && !state.games.length;
   const unsaved = state.settings.finishedSinceBackup;
   return { table: 'classic', body: [h('main', { class: 'home' },
-    h('header', { class: 'brand' }, h('img', { src: 'icons/card.svg', alt: '', width: 66, height: 80 }),
+    h('header', { class: 'brand' }, h('img', { src: 'icons/cards.svg', alt: '', width: 130, height: 80 }),
       h('h1', {}, h('span', {}, 'Flip 7'), h('small', {}, 'Score Keeper'))),
     isNew && h('p', { class: 'lead' }, 'Keep score for Flip 7 and With a Vengeance, with stats for everyone you play with. It all stays on this device.'),
     updateNotice(),
