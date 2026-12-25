@@ -1,7 +1,7 @@
 // Keeps a copy of the app on the device, so it opens with no connection.
 // A new version downloads in the background and waits until Update now is tapped.
 // tools/stamp.mjs fills in the next two values.
-const VERSION = 'e4485dbc25bb';
+const VERSION = '49f6efd91458';
 const FILES = [
   './',
   'styles.css',

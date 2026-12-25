@@ -67,7 +67,7 @@ export function backup(app) {
       h('p', { class: 'hint' }, `${listNames([plural(state.players.length, 'player'), plural(state.games.length, 'finished game')])} on this device.`),
       btn('Save a backup', save, { class: 'btn go wide gap', 'data-k': 'save' }),
       h('h2', {}, 'Load'),
-      h('label', { class: 'btn wide file' }, 'Choose a backup file', h('input', { type: 'file', accept: '.json,application/json', 'data-k': 'file', onchange: load })),
+      h('label', { class: 'btn wide file' }, 'Choose a backup file', h('input', { type: 'file', 'data-k': 'file', onchange: load })),
       ui.file && !ui.file.ok && h('p', { class: 'warn gap', role: 'alert' }, REFUSED[ui.file.reason]),
       ui.file?.ok && h('section', { class: 'panel gap', 'aria-label': 'What’s in the file' },
         h('p', {}, h('b', {}, inside(ui.file.summary))),

@@ -171,3 +171,31 @@ test('records fit a narrow phone with nine long names', async ({ page }) => {
     expect([path, await noSideways(page), await smallTargets(page)]).toEqual([path, true, []]);
   }
 });
+
+test('undo while fixing a finished game keeps what was changed since', async ({ page }) => {
+  await openWith(page, all, '/history/g1/round/1');
+  const who = name => page.getByRole('region', { name, exact: true });
+  await who('Ana').getByRole('button').first().click();
+  await who('Ana').getByRole('button', { name: 'Clear', exact: true }).click();
+  await who('Cal').getByRole('button').first().click();
+  await who('Cal').getByRole('button', { name: 'Bust', exact: true }).click();
+  await button(page, 'Undo').click();
+  await expect(who('Ana').locator('.pts')).toHaveText('20');
+  await expect(who('Cal').locator('.pts')).toHaveText('Bust');
+});
+
+test('undoing “busted” while fixing a finished game takes it back', async ({ page }) => {
+  await openWith(page, all, '/history/g1/round/1');
+  const ana = page.getByRole('region', { name: 'Ana', exact: true });
+  await ana.getByRole('button').first().click();
+  await ana.getByRole('button', { name: 'Clear', exact: true }).click();
+  await button(page, 'Ana busted').click();
+  await expect(ana.locator('.pts')).toHaveText('Bust');
+  await button(page, 'Undo').click();
+  await expect(ana.locator('.pts')).toHaveText('–');
+});
+
+test('a backup can be chosen whatever type the phone thinks it is', async ({ page }) => {
+  await openWith(page, all, '/backup');
+  await expect(page.getByLabel('Choose a backup file')).not.toHaveAttribute('accept');
+});

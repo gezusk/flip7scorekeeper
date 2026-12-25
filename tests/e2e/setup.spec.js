@@ -207,3 +207,19 @@ test('an unknown address goes home', async ({ page }) => {
   await openApp(page, '/nowhere');
   await expect(button(page, 'New game')).toBeVisible();
 });
+
+test('a garbled address goes home', async ({ page }) => {
+  await page.goto('/#/%E0%A4%A');
+  await expect(button(page, 'New game')).toBeVisible();
+});
+
+test('leaving with a question open drops the question', async ({ page }) => {
+  await openWith(page, { players: people('Ana'), games: [] }, '/players');
+  await page.getByRole('link', { name: /^Ana/ }).click();
+  await button(page, 'Edit').click();
+  await button(page, 'Delete Ana').click();
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1, name: 'Players' })).toBeVisible();
+  await expect(page.locator('dialog')).toHaveCount(0);
+  expect((await saved(page)).players.length).toBe(1);
+});

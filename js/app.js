@@ -36,7 +36,9 @@ let paused = false;
 let toastTimer;
 let toastWaiting = null;
 
-const currentPath = () => decodeURIComponent(location.hash.slice(1)) || '/';
+function currentPath() {
+  try { return decodeURIComponent(location.hash.slice(1)) || '/'; } catch { return '/'; }
+}
 
 function match(path) {
   for (const [pattern, screen] of routes) {
@@ -145,7 +147,7 @@ function leave() { scrolled[shownPath] = scrollY; }
 function arrive(back = false) {
   if (shownPath !== currentPath()) { app.ui.screen = {}; shownPath = currentPath(); }
   clearToast();
-  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  document.querySelectorAll('dialog').forEach(d => d.remove()); // leaving answers no to any open question
   app.draw();
   scrollTo(0, back && /^\/(history|players)$/.test(currentPath()) ? scrolled[currentPath()] ?? 0 : 0);
   if (toastWaiting) { app.toast(...toastWaiting); toastWaiting = null; }

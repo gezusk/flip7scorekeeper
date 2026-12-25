@@ -229,3 +229,5 @@ p.warn{margin-bottom:0}
 .notice h2{margin:0;font-size:20px}
 .notice ol{margin:0;padding-left:22px;display:grid;gap:4px}
 .notice.side{grid-template-columns:1fr auto;align-items:center}
+::placeholder{color:inherit;opacity:.75}
+.scroll~.btn{margin-top:14px}

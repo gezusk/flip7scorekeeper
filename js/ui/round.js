@@ -26,16 +26,17 @@ function finishedEditor(app, i, id) {
   if (!game?.rounds[i]) return null;
   const key = `${id}/${i}`;
   const copies = (app.ui.fixes ??= {});
-  const copy = copies[key] ?? { ...app.state, current: game, drafts: {} };
-  const opened = openDraft(copy, i);
+  const latest = () => openDraft(copies[key] ?? { ...app.state, current: game, drafts: {} }, i);
+  const opened = latest();
   return {
     game, i,
     fixing: true,
     changed: draftChanged(opened, i),
     draft: opened.drafts[i],
-    change(fn) { copies[key] = fn(opened); app.draw(); return true; },
+    // Works from the latest copy, because an Undo can arrive after later taps.
+    change(fn) { copies[key] = fn(latest()); app.draw(); return true; },
     drop() { delete copies[key]; return true; },
-    save() { return app.change(s => replaceRound(s, id, i, opened.drafts[i])) && delete copies[key]; },
+    save() { return app.change(s => replaceRound(s, id, i, latest().drafts[i])) && delete copies[key]; },
     parent: `/history/${id}`,
   };
 }
@@ -85,7 +86,7 @@ export function enterRound(app, { id, n }) {
     if (!round.change(s => bustTheRest(s, i))) return;
     show(null);
     app.toast(`Marked ${brief} as busted`, 'Undo', () => {
-      round.change(() => waiting.reduce((s, p) => updateDraft(s, i, p, { bust: false }), fixing && id ? app.ui.fixes[`${id}/${i}`] : app.state));
+      round.change(s => waiting.reduce((all, p) => updateDraft(all, i, p, { bust: false }), s));
     });
   };
   const save = () => {

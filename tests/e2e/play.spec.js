@@ -292,3 +292,35 @@ test('game pages with no game go home', async ({ page }) => {
   await page.reload();
   await expect(button(page, 'Enter round 1')).toBeVisible();
 });
+
+test('finishing with entries that aren’t saved asks first', async ({ page }) => {
+  await openWith(page, playing([scores(190, 50, 60, 195)]), '/round/2');
+  await tap(page, 'Ben', '12');
+  await button(page, 'Back').click();
+  await page.getByRole('button', { name: /^Round 1/ }).click();
+  await open(page, 'Dee');
+  await tap(page, 'Dee', 'Delete', 'Delete', 'Delete', '2', '0', '1');
+  await button(page, 'Save changes').click();
+  await button(page, 'Finish game').click();
+  await expect(page.getByText('aren’t saved in round 2')).toBeVisible();
+  await button(page, 'Go back').click();
+  expect((await saved(page)).current.id).toBe('now');
+  await button(page, 'Finish game').click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Finish game' }).click();
+  await expect(page).toHaveURL(/#\/history\/now$/);
+});
+
+test('two windows on the same game keep each other’s scores after Undo', async ({ page, context }) => {
+  await openWith(page, playing(), '/round/1');
+  await tap(page, 'Ana', '12');
+  await button(page, 'Other 3 busted').click();
+  const other = await context.newPage();
+  await openApp(other, '/round/1');
+  await open(other, 'Ana');
+  await tap(other, 'Ana', '5');
+  await expect(score(page, 'Ana')).toHaveText('17');
+  await button(page, 'Undo').click();
+  await expect(score(page, 'Ben')).toHaveText('–');
+  await expect(score(other, 'Ben')).toHaveText('–');
+  await expect(score(other, 'Ana')).toHaveText('17');
+});
