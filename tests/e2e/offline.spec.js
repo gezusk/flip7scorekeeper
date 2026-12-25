@@ -64,6 +64,14 @@ test('after one visit it opens and saves a round with no connection', async ({ p
   await page.getByRole('region', { name: 'Ana' }).getByRole('button', { name: '12', exact: true }).click();
   await button(page, 'Ben busted').click();
   await button(page, 'Save round').click();
+  // Leaving at the very instant of the tap can beat the write, so wait until the round is really stored.
+  await page.waitForFunction(() => new Promise(done => {
+    const open = indexedDB.open('flip7-scorebook');
+    open.onsuccess = () => {
+      const get = open.result.transaction('saved').objectStore('saved').get('state');
+      get.onsuccess = () => { open.result.close(); done(get.result?.state.current?.rounds.length === 1); };
+    };
+  }));
   await page.goto(site.url + '?from=icon');
   await expect(page.getByText('Ana leads with 12')).toBeVisible();
   expect(await page.evaluate(async () => { await document.fonts.load('700 20px Gabarito'); return document.fonts.check('700 20px Gabarito'); })).toBe(true);
